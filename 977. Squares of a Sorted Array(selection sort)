@@ -1,0 +1,32 @@
+class Solution {
+    public int[] sortedSquares(int[] nums) {
+        for(int i=0;i<nums.length;i++){
+            nums[i]=nums[i]*nums[i];
+        }
+        return selection(nums);
+    }
+    static int[] selection(int[] nums){
+        for(int i=0;i<nums.length;i++){
+            int large=nums.length-i-1;
+            int maxindex=maxmium(nums,0,large);
+            swapping(nums,large,maxindex);
+        }
+        return nums;
+    }
+
+    static void swapping(int[] nums,int large,int maxindex){
+        int temp=nums[maxindex];
+        nums[maxindex]=nums[large];
+        nums[large]=temp;
+    }
+
+    static int maxmium(int[] nums,int start,int large){
+        int max=0;
+        for(int i=start;i<=large;i++){
+            if(nums[max]<nums[i]){
+                max=i;
+            }
+        }
+        return max;
+    }
+}
