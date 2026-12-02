@@ -1,0 +1,26 @@
+class Solution {
+    public int[] sortedSquares(int[] nums) {
+        for(int i=0;i<nums.length;i++){
+            nums[i]=nums[i]*nums[i];
+        }
+        return bubble(nums);
+    }
+    static int[] bubble(int[] nums){
+        boolean swapped;
+        for(int i=0;i<nums.length;i++){
+            swapped=false;
+            for(int j=1;j<nums.length-i;j++){
+                if(nums[j-1]>nums[j]){
+                    int temp=nums[j];
+                    nums[j]=nums[j-1];
+                    nums[j-1]=temp;
+                    swapped=true;
+                }
+            }
+            if(swapped==false){
+                break;
+            }
+        }
+        return nums;
+    }
+}
